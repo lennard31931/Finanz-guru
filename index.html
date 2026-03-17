@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinMind - Finanzwissen für die nächste Generation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #00a8ff;
+            --secondary-color: #00d084;
+            --success-color: #4caf50;
+            --warning-color: #ff9800;
+            --danger-color: #f44336;
+            --dark-bg: #1a1a2e;
+            --light-bg: #f5f5f5;
+            --text-dark: #2c3e50;
+            --text-light: #ecf0f1;
+            --card-bg: #ffffff;
+            --border-radius: 12px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+            position: sticky;
+            top: 80px;
+            z-index: 99;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0;
+        }
+
+        .nav-links li {
+            flex: 1;
+        }
+
+        .nav-links a {
+            display: block;
+            padding: 15px 20px;
+            color: var(--text-dark);
+            text-decoration: none;
+            border-bottom: 3px solid transparent;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--light-bg);
+            border-bottom-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* CARDS */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .card-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        }
+
+        /* BUTTONS */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0088cc;
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #00b86f;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 12px;
+        }
+
+        /* STATS BOX */
+        .stat-box {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* NEWS LIST */
+        .news-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px;
+            border-left: 4px solid var(--primary-color);
+            background: var(--light-bg);
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .news-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .news-content h3 {
+            color: var(--text-dark);
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .news-content p {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .news-tag {
+            display: inline-block;
+            background: var(--warning-color);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+
+        /* MODULES */
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .module-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .module-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(0, 168, 255, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .module-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .module-name {
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        .module-progress {
+            width: 100%;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+
+        /* TABS */
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 16px;
+            background: var(--light-bg);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* RISK GAUGE */
+        .risk-gauge {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .risk-level {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 18px;
+        }
+
+        .risk-low {
+            background: var(--success-color);
+        }
+
+        .risk-medium {
+            background: var(--warning-color);
+        }
+
+        .risk-high {
+            background: var(--danger-color);
+        }
+
+        /* CHALLENGES */
+        .challenge-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .challenge-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .challenge-progress {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .challenge-progress-bar {
+            height: 100%;
+            background: white;
+        }
+
+        .challenge-reward {
+            margin-top: 10px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark-bg);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .disclaimer {
+            font-size: 12px;
+            color: #bdc3c7;
+            margin-top: 20px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+            }
+
+            .nav-links a {
+                padding: 12px 10px;
+                font-size: 14px;
+            }
+
+            .grid,
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-value {
+                font-size: 24px;
+            }
+
+            .module-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+        }
+
+        /* ALERTS */
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border-left: 4px solid var(--warning-color);
+            color: #856404;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border-left: 4px solid var(--primary-color);
+            color: #0c5460;
+        }
+
+        .alert-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                💰 FinMind
+            </div>
+            <div class="user-info">
+                <span>Hallo, Alex!</span>
+                <div class="user-avatar">A</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link active" data-section="home">🏠 Home</a></li>
+                <li><a href="#" class="nav-link" data-section="academy">📚 Academy</a></li>
+                <li><a href="#" class="nav-link" data-section="news">📰 News & Trends</a></li>
+                <li><a href="#" class="nav-link" data-section="earning">💰 Geldverdienen</a></li>
+                <li><a href="#" class="nav-link" data-section="simulator">📈 Simulator</a></li>
+                <li><a href="#" class="nav-link" data-section="goals">🎯 Meine Ziele</a></li>
+                <li><a href="#" class="nav-link" data-section="settings">⚙️ Einstellungen</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <!-- HOME SECTION -->
+        <section id="home" class="section active">
+            <h1 style="margin-bottom: 30px; color: var(--text-dark);">Willkommen zurück! 👋</h1>
+
+            <!-- WELCOME ALERT -->
+            <div class="alert alert-info">
+                <div class="alert-icon">ℹ️</div>
+                <div>
+                    <strong>💡 Tipp des Tages:</strong> Mit regelmäßigem Sparen und dem Zinseszinseffekt kannst du langfristig vermögen aufbauen. Schon kleine Beträge machen einen Unterschied!
+                </div>
+            </div>
+
+            <!-- STATS -->
+            <div class="grid">
+                <div class="stat-box">
+                    <div class="stat-value">€1.250</div>
+                    <div class="stat-label">Dein Ersparter (Ziel)</div>
+                </div>
+                <div class="stat-box" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                    <div class="stat-value">42 Tage</div>
+                    <div class="stat-label">Aktueller Sparen-Streak</div>
+                </div>
+                <div class="stat-box" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                    <div class="stat-value">5 Module</div>
+                    <div class="stat-label">Abgeschlossen</div>
+                </div>
+                <div class="stat-box" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                    <div class="stat-value">78%</div>
+                    <div class="stat-label">Academy Progress</div>
+                </div>
+            </div>
+
+            <!-- CHALLENGES -->
+            <h2 style="margin-top: 40px; margin-bottom: 20px;">🏆 Aktive Challenges</h2>
+            <div style="margin-bottom: 30px;">
+                <div class="challenge-card">
+                    <div class="challenge-title">7-Tage Spar-Challenge</div>
+                    <p style="font-size: 14px; margin-bottom: 10px;">Spare die nächsten 7 Tage mindestens €5 pro Tag</p>
+                    <div class="challenge-progress">
+                        <div class="challenge-progress-bar" style="width: 57%;"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 12px;">
+                        <span>4/7 Tage</span>
+                        <span style="opacity: 0.8;">+ 50 Punkte</span>
+                    </div>
+                </div>
+
+                <div class="challenge-card" style="background: linear-gradient(135deg, #fa709a, #fee140);">
+                    <div class="challenge-title">Investitions-Quiz</div>
+                    <p style="font-size: 14px; margin-bottom: 10px;">Beantworte 5 Fragen zu ETFs richtig</p>
+                    <div class="challenge-progress">
+                        <div class="challenge-progress-bar" style="width: 40%;"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 12px;">
+                        <span>2/5 richtig</span>
+                        <span style="opacity: 0.8;">+ 100 Punkte</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUICK START -->
+            <h2 style="margin-bottom: 20px;">🚀 Schnelle Tipps</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon">💡</div>
+                    <div class="card-title">Investieren für Anfänger</div>
+                    <p>Lerne die Grundlagen: Was sind ETFs und warum sind sie sicherer als Einzelaktien?</p>
+                    <button class="btn btn-primary" style="margin-top: 15px;">Lernen</button>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📊</div>
+                    <div class="card-title">Mein erstes Portfolio</div>
+                    <p>Erstelle dein simuliertes Depot und trainiere ohne echtes Geld.</p>
+                    <button class="btn btn-primary" style="margin-top: 15px;">Starten</button>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💰</div>
+                    <div class="card-title">Nebeneinkommen aufbauen</div>
+                    <p>Entdecke 5 realistische Möglichkeiten, mit 16 Geld zu verdienen.</p>
+                    <button class="btn btn-primary" style="margin-top: 15px;">Entdecken</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACADEMY SECTION -->
+        <section id="academy" class="section">
+            <h1 style="margin-bottom: 20px;">📚 FinMind Academy</h1>
+            <p style="font-size: 16px; color: #7f8c8d; margin-bottom: 30px;">Werde zum Finanzexperten mit unseren Lernmodulen</p>
+
+            <!-- MODULE SELECTION -->
+            <h3 style="margin: 30px 0 20px 0;">Alle Module</h3>
+            <div class="module-grid">
+                <div class="module-card">
+                    <div class="card-icon">💵</div>
+                    <div class="module-name">Sparen 101</div>
+                    <div class="module-progress">
+                        <div class="progress-bar" style="width: 100%;"></div>
+                    </div>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-top: 8px;">✅ Abgeschlossen</p>
+                </div>
+
+                <div class="module-card">
+                    <div class="card-icon">📈</div>
+                    <div class="module-name">Aktien & Börse</div>
+                    <div class="module-progress">
+                        <div class="progress-bar" style="width: 65%;"></div>
+                    </div>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-top: 8px;">65% Fortschritt</p>
+                </div>
+
+                <div class="module-card">
+                    <div class="card-icon">🌍</div>
+                    <div class="module-name">ETFs & Fonds</div>
+                    <div class="module-progress">
+                        <div class="progress-bar" style="width: 40%;"></div>
+                    </div>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-top: 8px;">40% Fortschritt</p>
+                </div>
+
+                <div class="module-card">
+                    <div class="card-icon">⚠️</div>
+                    <div class="module-name">Risiko & Verlust</div>
+                    <div class="module-progress">
+                        <div class="progress-bar" style="width: 0%;"></div>
+                    </div>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-top: 8px;">Nicht gestartet</p>
+                </div>
+
+                <div class="module-card">
+                    <div class="card-icon">💳</div>
+                    <div class="module-name">Steuern & Gebühren</div>
+                    <div class="module-progress">
+                        <div class="progress-bar" style="width: 30%;"></div>
+                    </div>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-top: 8px;">30% Fortschritt</p>
+                </div>
+
+                <div class="module-card">
+                    <div class="card-icon">🔐</div>
+                    <div class="module-name">Finanzielle Sicherheit</div>
+                    <div class="module-progress">
+                        <div class="progress-bar" style="width: 20%;"></div>
+                    </div>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-top: 8px;">20% Fortschritt</p>
+                </div>
+            </div>
+
+            <!-- FEATURED LESSON -->
+            <h3 style="margin: 40px 0 20px 0;">🌟 Featured Lektion</h3>
+            <div class="card">
+                <h3 style="margin-bottom: 15px;">Was sind ETFs und warum sind sie perfekt für Anfänger?</h3>
+                <p style="margin-bottom: 15px;">ETFs (Exchange Traded Funds) sind eine großartige Möglichkeit, in mehrere Unternehmen gleichzeitig zu investieren, ohne viel Geld auszugeben. Im Gegensatz zu einzelnen Aktien ist das Risiko breiter verteilt.</p>
+                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <span class="news-tag" style="background: var(--primary-color);">Anfänger</span>
+                    <span class="news-tag" style="background: var(--success-color);">ETFs</span>
+                    <span class="news-tag" style="background: var(--secondary-color); color: black;">10 Min</span>
+                </div>
+                <button class="btn btn-primary">Lektion starten</button>
+            </div>
+        </section>
+
+        <!-- NEWS SECTION -->
+        <section id="news" class="section">
+            <h1 style="margin-bottom: 20px;">📰 News & Trends</h1>
+            <p style="font-size: 16px; color: #7f8c8d; margin-bottom: 30px;">Die wichtigsten Finanznachrichten für dich zusammengefasst</p>
+
+            <!-- ALERT -->
+            <div class="alert alert-warning">
+                <div class="alert-icon">⚠️</div>
+                <div>
+                    <strong>Volatilität am Markt:</strong> Die Börse ist heute besonders bewegt. Das ist normal! Kurzfristige Schwankungen sind ein Teil des Investierens.
+                </div>
+            </div>
+
+            <!-- FILTER TABS -->
+            <div class="tab-buttons">
+                <button class="tab-btn active">Alle News</button>
+                <button class="tab-btn">💶 Wirtschaft</button>
+                <button class="tab-btn">🏦 Banken</button>
+                <button class="tab-btn">🌍 Global</button>
+                <button class="tab-btn">📊 Märkte</button>
+            </div>
+
+            <!-- NEWS ITEMS -->
+            <div class="news-item">
+                <div class="news-icon">💶</div>
+                <div class="news-content">
+                    <h3>Inflation in Deutschland sinkt auf 2,2%</h3>
+                    <p>Die Inflation ist unter die Zielmarke gefallen. Das könnte bedeuten, dass Zinsen bald sinken...</p>
+                    <span class="news-tag" style="background: var(--primary-color);">Wirtschaft</span>
+                    <span style="color: #7f8c8d; font-size: 12px;"> • vor 2 Stunden</span>
+                </div>
+            </div>
+
+            <div class="news-item">
+                <div class="news-icon">📈</div>
+                <div class="news-content">
+                    <h3>DAX bricht auf 20.500 Punkte aus</h3>
+                    <p>Die größte deutsche Börse erreicht neue Höchststände. Grund: Hoffnung auf sinkende Zinsen...</p>
+                    <span class="news-tag" style="background: var(--success-color); color: black;">Märkte</span>
+                    <span style="color: #7f8c8d; font-size: 12px;"> • vor 4 Stunden</span>
+                </div>
+            </div>
+
+            <div class="news-item">
+                <div class="news-icon">⚡</div>
+                <div class="news-content">
+                    <h3>Künstliche Intelligenz treibt Technologie-Aktien</h3>
+                    <p>Tech-Unternehmen profitieren von der KI-Welle. Solltest du investieren? Lies unsere Analyse...</p>
+                    <span class="news-tag" style="background: var(--warning-color);">Technologie</span>
+                    <span style="color: #7f8c8d; font-size: 12px;"> • vor 5 Stunden</span>
+                </div>
+            </div>
+
+            <div class="news-item">
+                <div class="news-icon">🛢️</div>
+                <div class="news-content">
+                    <h3>Ölpreise steigen – Was das für dich bedeutet</h3>
+                    <p>Geopolitische Spannungen lassen Rohölpreise klettern. Auswirkungen auf Benzinpreise...</p>
+                    <span class="news-tag" style="background: var(--danger-color);">Global</span>
+                    <span style="color: #7f8c8d; font-size: 12px;"> • vor 6 Stunden</span>
+                </div>
+            </div>
+
+            <div class="news-item">
+                <div class="news-icon">🏦</div>
+                <div class="news-content">
+                    <h3>Neue Banken-App für Jugendliche in Deutschland</h3>
+                    <p>Mehrere Fintechs bieten jetzt spezialisierte Konten für 14-18 Jährige an...</p>
+                    <span class="news-tag" style="background: var(--primary-color);">Fintech</span>
+                    <span style="color: #7f8c8d; font-size: 12px;"> • vor 8 Stunden</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- EARNING SECTION -->
+        <section id="earning" class="section">
+            <h1 style="margin-bottom: 20px;">💰 Geldverdienen mit 16</h1>
+            <p style="font-size: 16px; color: #7f8c8d; margin-bottom: 30px;">Realistische und legale Wege zum Nebeneinkommen</p>
+
+            <!-- ALERT -->
+            <div class="alert alert-info">
+                <div class="alert-icon">ℹ️</div>
+                <div>
+                    <strong>Rechtliche Hinweise:</strong> Mit 16 Jahren darfst du begrenzt arbeiten. Beachte die Gesetze deines Landes (z.B. Mindestlohn, Arbeitszeiten).
+                </div>
+            </div>
+
+            <!-- EARNING IDEAS -->
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-icon">👨‍🎓</div>
+                    <div class="card-title">Nachhilfe geben</div>
+                    <p style="margin-bottom: 15px;">Verdiene €15-25/Stunde, indem du jüngeren Schülern Fächer wie Mathe, Englisch oder Naturwissenschaften beibringst.</p>
+                    <p style="color: var(--success-color); font-weight: bold;">Verdienstpotential: €500-1.500/Monat</p>
+                    <button class="btn btn-outline btn-small" style="margin-top: 10px;">Mehr erfahren</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">📸</div>
+                    <div class="card-title">Content Creator (YouTube/TikTok)</div>
+                    <p style="margin-bottom: 15px;">Erstelle Finanzinhalte für Jugendliche und verdiene durch Sponsorships und Ads.</p>
+                    <p style="color: var(--success-color); font-weight: bold;">Verdienstpotential: €100-5.000+/Monat</p>
+                    <button class="btn btn-outline btn-small" style="margin-top: 10px;">Mehr erfahren</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">💻</div>
+                    <div class="card-title">Freelance-Arbeiten</div>
+                    <p style="margin-bottom: 15px;">Biete deine Skills an: Grafikdesign, Texten, Social Media Management auf Plattformen wie Fiverr.</p>
+                    <p style="color: var(--success-color); font-weight: bold;">Verdienstpotential: €200-2.000+/Monat</p>
+                    <button class="btn btn-outline btn-small" style="margin-top: 10px;">Mehr erfahren</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🐕</div>
+                    <div class="card-title">Pet-Sitting / Hundesitting</div>
+                    <p style="margin-bottom: 15px;">Kümmere dich um Haustiere während die Besitzer weg sind. Flexible und einfache Arbeit.</p>
+                    <p style="color: var(--success-color); font-weight: bold;">Verdienstpotential: €50-300/Monat</p>
+                    <button class="btn btn-outline btn-small" style="margin-top: 10px;">Mehr erfahren</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🛒</div>
+                    <div class="card-title">Ebay-Reselling</div>
+                    <p style="margin-bottom: 15px;">Kaufe günstig Artikel (z.B. auf Flohmärkten) und verkaufe sie mit Gewinn auf eBay.</p>
+                    <p style="color: var(--success-color); font-weight: bold;">Verdienstpotential: €100-800/Monat</p>
+                    <button class="btn btn-outline btn-small" style="margin-top: 10px;">Mehr erfahren</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🧑‍💻</div>
+                    <div class="card-title">Programmieren lernen</div>
+                    <p style="margin-bottom: 15px;">Web-Entwicklung oder App-Development? Das höchste Verdienstpotential mit gefragten Skills.</p>
+                    <p style="color: var(--success-color); font-weight: bold;">Verdienstpotential: €1.000-10.000+/Monat</p>
+                    <button class="btn btn-outline btn-small" style="margin-top: 10px;">Mehr erfahren</button>
+                </div>
+            </div>
+
+            <!-- RANKING -->
+            <h2 style="margin: 40px 0 20px 0;">⭐ Top Strategien (ROI vs. Zeitaufwand)</h2>
+            <div class="card">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid #e0e0e0;">
+                            <th style="text-align: left; padding: 12px; color: var(--text-dark);">Methode</th>
+                            <th style="text-align: center; padding: 12px; color: var(--text-dark);">Zeitaufwand</th>
+                            <th style="text-align: center; padding: 12px; color: var(--text-dark);">Verdienstpotential</th>
+                            <th style="text-align: center; padding: 12px; color: var(--text-dark);">Empfehlung</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 12px;">Programmieren</td>
+                            <td style="text-align: center; padding: 12px;">🟡 Mittel</td>
+                            <td style="text-align: center; padding: 12px; color: var(--success-color); font-weight: bold;">🟢 Sehr Hoch</td>
+                            <td style="text-align: center; padding: 12px;">⭐⭐⭐⭐⭐</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 12px;">Content Creation</td>
+                            <td style="text-align: center; padding: 12px;">🟡 Mittel</td>
+                            <td style="text-align: center; padding: 12px; color: var(--warning-color); font-weight: bold;">🟡 Variabel</td>
+                            <td style="text-align: center; padding: 12px;">⭐⭐⭐⭐</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 12px;">Nachhilfe</td>
+                            <td style="text-align: center; padding: 12px;">🟢 Niedrig</td>
+                            <td style="text-align: center; padding: 12px; color: var(--success-color); font-weight: bold;">🟢 Hoch</td>
+                            <td style="text-align: center; padding: 12px;">⭐⭐⭐⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px;">Hundesitting</td>
+                            <td style="text-align: center; padding: 12px;">🟢 Niedrig</td>
+                            <td style="text-align: center; padding: 12px; color: #ff9800; font-weight: bold;">🟠 Niedrig-Mittel</td>
+                            <td style="text-align: center; padding: 12px;">⭐⭐⭐</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SIMULATOR SECTION -->
+        <section id="simulator" class="section">
+            <h1 style="margin-bottom: 20px;">📈 Investment-Simulator</h1>
+            <p style="font-size: 16px; color: #7f8c8d; margin-bottom: 30px;">Trainiere Investieren mit virtuellem Geld ohne Risiko</p>
+
+            <!-- ALERT -->
+            <div class="alert alert-info">
+                <div class="alert-icon">ℹ️</div>
+                <div>
+                    <strong>Wie funktioniert es?</strong> Du bekommst €100.000 virtuelles Geld. Kaufe und verkaufe Aktien, ETFs oder andere Wertpapiere. Lerne ohne echtes Risiko!
+                </div>
+            </div>
+
+            <!-- PORTFOLIO OVERVIEW -->
+            <div class="grid">
+                <div class="stat-box">
+                    <div class="stat-value">€100.000</div>
+                    <div class="stat-label">Startkapital</div>
+                </div>
+                <div class="stat-box" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                    <div class="stat-value">€112.450</div>
+                    <div class="stat-label">Aktuelles Portfolio</div>
+                </div>
+                <div class="stat-box" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                    <div class="stat-value">+€12.450</div>
+                    <div class="stat-label">Gewinn (+12,5%)</div>
+                </div>
+            </div>
+
+            <!-- PORTFOLIO TABLE -->
+            <h3 style="margin: 30px 0 20px 0;">Deine Positionen</h3>
+            <div class="card">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid #e0e0e0;">
+                            <th style="text-align: left; padding: 12px;">Wertpapier</th>
+                            <th style="text-align: center; padding: 12px;">Menge</th>
+                            <th style="text-align: right; padding: 12px;">Kurs</th>
+                            <th style="text-align: right; padding: 12px;">Wert</th>
+                            <th style="text-align: center; padding: 12px;">+/- %</th>
+                            <th style="text-align: center; padding: 12px;">Aktion</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 12px; font-weight: bold;">iShares Core DAX ETF</td>
+                            <td style="text-align: center; padding: 12px;">100</td>
+                            <td style="text-align: right; padding: 12px;">€85,50</td>
+                            <td style="text-align: right; padding: 12px; font-weight: bold;">€8.550</td>
+                            <td style="text-align: center; padding: 12px; color: var(--success-color); font-weight: bold;">+5,2%</td>
+                            <td style="text-align: center; padding: 12px;">
+                                <button class="btn btn-small" style="background: #ff6b6b; color: white; border: none;">Verkaufen</button>
+                            </td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 12px; font-weight: bold;">Amazon</td>
+                            <td style="text-align: center; padding: 12px;">25</td>
+                            <td style="text-align: right; padding: 12px;">€185,20</td>
+                            <td style="text-align: right; padding: 12px; font-weight: bold;">€4.630</td>
+                            <td style="text-align: center; padding: 12px; color: var(--success-color); font-weight: bold;">+8,3%</td>
+                            <td style="text-align: center; padding: 12px;">
+                                <button class="btn btn-small" style="background: #ff6b6b; color: white; border: none;">Verkaufen</button>
+                            </td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 12px; font-weight: bold;">Microsoft</td>
+                            <td style="text-align: center; padding: 12px;">15</td>
+                            <td style="text-align: right; padding: 12px;">€425,80</td>
+                            <td style="text-align: right; padding: 12px; font-weight: bold;">€6.387</td>
+                            <td style="text-align: center; padding: 12px; color: var(--danger-color); font-weight: bold;">-2,1%</td>
+                            <td style="text-align: center; padding: 12px;">
+                                <button class="btn btn-small" style="background: #ff6b6b; color: white; border: none;">Verkaufen</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px; font-weight: bold;">Barbestand</td>
+                            <td style="text-align: center; padding: 12px;">—</td>
+                            <td style="text-align: right; padding: 12px;">—</td>
+                            <td style="text-align: right; padding: 12px; font-weight: bold;">€92.883</td>
+                            <td style="text-align: center; padding: 12px;">—</td>
+                            <td style="text-align: center; padding: 12px;">
+                                <button class="btn btn-small btn-primary">Kaufen</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- BUY FORM -->
+            <h3 style="margin: 30px 0 20px 0;">📊 Neuen Wertpapier kaufen</h3>
+            <div class="card">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Wertpapier-Name</label>
+                        <input type="text" placeholder="z.B. Tesla, Gold-ETF, DAX-ETF" style="width: 100%; padding: 10px; border: 1px solid #e0e0e0; border-radius: 6px;">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Menge</label>
+                        <input type="number" placeholder="z.B. 10" style="width: 100%; padding: 10px; border: 1px solid #e0e0e0; border-radius: 6px;">
+                    </div>
+                </div>
+                <button class="btn btn-secondary" style="width: 100%;">Kaufen (simuliert)</button>
+            </div>
+        </section>
+
+        <!-- GOALS SECTION -->
+        <section id="goals" class="section">
+            <h1 style="margin-bottom: 20px;">🎯 Meine Ziele</h1>
+            <p style="font-size: 16px; color: #7f8c8d; margin-bottom: 30px;">Definiere deine finanziellen Ziele und verfolge deinen Fortschritt</p>
+
+            <!-- ADD GOAL BUTTON -->
+            <button class="btn btn-secondary" style="margin-bottom: 30px;">+ Neues Ziel</button>
+
+            <!-- GOALS LIST -->
+            <div class="card" style="border-left: 4px solid var(--success-color);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <h3>Notgroschen aufbauen (€1.500)</h3>
+                    <span style="background: var(--success-color); color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; font-weight: bold;">83%</span>
+                </div>
+                <p style="margin-bottom: 15px;">Sparen für unvorhergesehene Ausgaben.</p>
+                <div style="width: 100%; height: 12px; background: #e0e0e0; border-radius: 6px; overflow: hidden; margin-bottom: 10px;">
+                    <div style="height: 100%; background: var(--success-color); width: 83%;"></div>
+                </div>
+                <p style="font-size: 14px; color: #7f8c8d;">€1.245 von €1.500 gespart • Ziel in ~3 Monaten erreicht</p>
+            </div>
+
+            <div class="card" style="border-left: 4px solid var(--primary-color);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <h3>Erste Investition (€500)</h3>
+                    <span style="background: var(--primary-color); color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; font-weight: bold;">45%</span>
+                </div>
+                <p style="margin-bottom: 15px;">In einen ETF-Sparplan investieren.</p>
+                <div style="width: 100%; height: 12px; background: #e0e0e0; border-radius: 6px; overflow: hidden; margin-bottom: 10px;">
+                    <div style="height: 100%; background: var(--primary-color); width: 45%;"></div>
+                </div>
+                <p style="font-size: 14px; color: #7f8c8d;">€225 von €500 gespart • Ziel in ~6 Monaten erreicht</p>
+            </div>
+
+            <div class="card" style="border-left: 4px solid var(--warning-color);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <h3>Nebeneinkommen aufbauen (€300/Monat)</h3>
+                    <span style="background: var(--warning-color); color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; font-weight: bold;">20%</span>
+                </div>
+                <p style="margin-bottom: 15px;">Mit Nachhilfe oder Freelancing starten.</p>
+                <div style="width: 100%; height: 12px; background: #e0e0e0; border-radius: 6px; overflow: hidden; margin-bottom: 10px;">
+                    <div style="height: 100%; background: var(--warning-color); width: 20%;"></div>
+                </div>
+                <p style="font-size: 14px; color: #7f8c8d;">€60/Monat verdient • In Arbeit</p>
+            </div>
+        </section>
+
+        <!-- SETTINGS SECTION -->
+        <section id="settings" class="section">
+            <h1 style="margin-bottom: 30px;">⚙️ Einstellungen</h1>
+
+            <div class="card">
+                <h3 style="margin-bottom: 20px;">👤 Profil</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Vorname</label>
+                        <input type="text" value="Alex" style="width: 100%; padding: 10px; border: 1px solid #e0e0e0; border-radius: 6px;">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Alter</label>
+                        <input type="number" value="16" style="width: 100%; padding: 10px; border: 1px solid #e0e0e0; border-radius: 6px;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 20px;">💰 Finanzielle Präferenzen</h3>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600;">Risikobereitschaft</label>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="tab-btn active">🟢 Konservativ</button>
+                        <button class="tab-btn">🟡 Ausgewogen</button>
+                        <button class="tab-btn">🔴 Aggressiv</button>
+                    </div>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600;">Monatliches Sparkotenzial (€)</label>
+                    <input type="number" value="100" style="width: 100%; padding: 10px; border: 1px solid #e0e0e0; border-radius: 6px;">
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 20px;">🔔 Benachrichtigungen</h3>
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;">
+                    <div>
+                        <div style="font-weight: 600;">Tägliche Tipps</div>
+                        <div style="font-size: 14px; color: #7f8c8d;">Erhalte jeden Morgen einen Finanzratschlag</div>
+                    </div>
+                    <input type="checkbox" checked style="width: 20px; height: 20px; cursor: pointer;">
+                </div>
+
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;">
+                    <div>
+                        <div style="font-weight: 600;">Markt-Alerts</div>
+                        <div style="font-size: 14px; color: #7f8c8d;">Benachrichtigungen bei großen Marktbewegungen</div>
+                    </div>
+                    <input type="checkbox" checked style="width: 20px; height: 20px; cursor: pointer;">
+                </div>
+
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                        <div style="font-weight: 600;">Challenge-Erinnerungen</div>
+                        <div style="font-size: 14px; color: #7f8c8d;">Erinnerungen für aktive Challenges</div>
+                    </div>
+                    <input type="checkbox" checked style="width: 20px; height: 20px; cursor: pointer;">
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 20px;">❓ Hilfe & Sicherheit</h3>
+                <button class="btn btn-outline" style="margin-bottom: 10px; width: 100%; text-align: left;">FAQ & Dokumentation</button>
+                <button class="btn btn-outline" style="margin-bottom: 10px; width: 100%; text-align: left;">Kontakt zum Support</button>
+                <button class="btn btn-outline" style="width: 100%; text-align: left;">Datenschutzerklärung</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">Über uns</a>
+                <a href="#">Kontakt</a>
+                <a href="#">Datenschutz</a>
+                <a href="#">Nutzungsbedingungen</a>
+                <a href="#">FAQ</a>
+            </div>
+            <p style="margin-bottom: 10px;">© 2026 FinMind. Alle Rechte vorbehalten.</p>
+            <div class="disclaimer">
+                <p><strong>⚠️ Wichtiger Hinweis:</strong> FinMind ist eine Bildungs-App und keine Finanzberatung. Konsultiere einen professionellen Finanzberater vor echten Investitionen. Investitionen bergen Risiken, einschließlich Kapitalverlust.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Navigation functionality
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('.section');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Remove active class from all links and sections
+                navLinks.forEach(l => l.classList.remove('active'));
+                sections.forEach(s => s.classList.remove('active'));
+                
+                // Add active class to clicked link and corresponding section
+                link.classList.add('active');
+                const sectionId = link.getAttribute('data-section');
+                document.getElementById(sectionId).classList.add('active');
+            });
+        });
+
+        // Tab buttons functionality
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                tabButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        // Risk selector
+        const riskButtons = document.querySelectorAll('[style*="background"]');
+
+        // Simple modal-like feature for buying
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (this.textContent.includes('Kaufen')) {
+                    alert('Demo: Dies ist ein simulierter Kauf. In der echten App würde dieser hier verarbeitet.');
+                }
+            });
+        });
+
+        console.log('FinMind App geladen ✓');
+    </script>
+
+</body>
+</html>
